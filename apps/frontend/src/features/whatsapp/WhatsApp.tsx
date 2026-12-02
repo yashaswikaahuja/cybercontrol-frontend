@@ -684,6 +684,7 @@ export default function WhatsApp() {
       groupMessages(msgs);
     }).catch(() => {});
     const baseUrl = SOCKET_URL;
+    const token = useAuthStore.getState().accessToken || '';
     const socket = io(baseUrl, {
       transports: ['websocket', 'polling'],
       reconnection: true,
@@ -691,9 +692,8 @@ export default function WhatsApp() {
       reconnectionDelay: 1000,
       reconnectionDelayMax: 5000,
       timeout: 10000,
-      // Read on every (re)connect so a refreshed token is used. The server accepts only
-      // auth.token (never the URL) and puts the socket in this cafe's room.
-      auth: (cb) => cb({ token: useAuthStore.getState().accessToken || '' }),
+      auth: { token },
+      query: { token },
     });
     socketRef.current = socket;
     // ── QR delivery via HTTP polling (no Socket.IO) ──

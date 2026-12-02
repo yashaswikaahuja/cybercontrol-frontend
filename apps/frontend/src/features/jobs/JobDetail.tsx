@@ -4,7 +4,6 @@ import { io, Socket } from 'socket.io-client';
 import { ArrowLeft, Eye, Play, CheckCircle, XCircle } from '@phosphor-icons/react';
 import api, { API_URL } from '../../shared/api';
 import { extensionBridge } from '../../shared/extensionBridge';
-import { useAuthStore } from '../auth/store';
 
 interface JobDetail {
   id: string;
@@ -67,12 +66,7 @@ export default function JobDetail() {
   useEffect(() => {
     if (!id) return;
     const baseUrl = API_URL.replace('/api', '');
-    // Login token in the handshake: the server only admits Hub logins and sends job events to
-    // the cafe's own room.
-    const socket = io(baseUrl, {
-      transports: ['websocket', 'polling'],
-      auth: (cb) => cb({ token: useAuthStore.getState().accessToken || '' }),
-    });
+    const socket = io(baseUrl, { transports: ['websocket', 'polling'] });
     socketRef.current = socket;
 
     socket.on(`job:${id}:dispatched`, () => {
