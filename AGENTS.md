@@ -10,7 +10,7 @@ This repository is one department of the CyberControl system. It contains only t
 |------|---------|---------|
 | `apps/frontend` | `cybercontrol-frontend` |  |
 | `apps/landing` | `vite_react_shadcn_ts` |  |
-| `packages/media-tools` | `@cybercontrol/media-tools` | Photos desk: Photo Editor, Print Doc, scan, and Aadhaar layout |
+| `packages/media-tools` | `@cybercontrol/media-tools` | Photos desk: Photo Editor, Print Doc, and Aadhaar layout |
 | `packages/media-viewer` | `@cybercontrol/media-viewer` | Photos-style media viewer overlay (images + Mozilla PDF.js) for Hub File Manager and WhatsApp Documents |
 
 Each package has a `README.md` with its dependencies, entry points and rules. Read it before editing the package.
